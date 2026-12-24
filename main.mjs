@@ -1,5 +1,11 @@
-import { readFileSync } from 'node:fs';
-const buf = readFileSync(process.argv[2]);
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+let buf, outPath = null;
+if (process.argv[2]) { buf = readFileSync(process.argv[2]); }
+else {
+  const f = readdirSync('/input').find(n => n.endsWith('.in')) || readdirSync('/input')[0];
+  buf = readFileSync('/input/' + f);
+  outPath = '/output/' + f.replace(/\.in$/, '.out');
+}
 const out = Buffer.allocUnsafe(buf.length);
 let o = 0, pendingSpace = false, lineStart = true;
 for (let i = 0; i < buf.length; i++) {
@@ -11,4 +17,5 @@ for (let i = 0; i < buf.length; i++) {
     lineStart = false; out[o++] = c;
   }
 }
-process.stdout.write(out.subarray(0, o));
+if (outPath) writeFileSync(outPath, out.subarray(0, o));
+else process.stdout.write(out.subarray(0, o));
