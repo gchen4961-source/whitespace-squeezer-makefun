@@ -1,0 +1,1 @@
+# whitespace-squeezer-makefun
