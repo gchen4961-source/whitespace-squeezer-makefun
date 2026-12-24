@@ -9,7 +9,7 @@ Fast single-pass Node whitespace normalizer: squeezes space/tab runs to one spac
 ## Run it
 
 ```sh
-node main.mjs <input-file>
+node main.ts <input-file>
 ```
 
 ---
